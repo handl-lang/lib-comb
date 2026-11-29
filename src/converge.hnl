@@ -18,7 +18,7 @@
 export converge := args ~> match args {
   [value, combiner, ...branches]: match branches {
     []: null,
-    [h, ...t]: {
+    [h, ...t]: do {
       while { xs: t, acc: h(value) } {
         [xs, acc] ~> match xs {
           []: { out: acc },
